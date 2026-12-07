@@ -1,10 +1,11 @@
 #pragma once
+#include <stdbool.h>
 typedef struct { int y, mo, d, h, mi, s; } hal_time_t;
 typedef struct { char label[32]; char addr[18]; int rssi; } hal_ble_dev_t;
 void hal_localtime(const char *tz, hal_time_t *t);
 void hal_set_brightness(int pct);
 int  hal_battery(void);
-int  hal_charging(void);
+bool hal_charging(void);
 void hal_sysinfo(char *out, int n);
 void hal_save(const void *d, int n);
 int  hal_load(void *d, int n);
