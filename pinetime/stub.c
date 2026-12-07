@@ -14,7 +14,7 @@ void hal_localtime(const char *tz, hal_time_t *t) {  /* reloj por software: cuen
   t->y = y; t->mo = mo; t->d = (int)days + 1; t->h = (int)(r / 3600); t->mi = (int)(r % 3600 / 60); t->s = (int)(r % 60); }
 void hal_set_brightness(int p) { (void)p; }
 int hal_battery(void) { return 100; }
-int hal_charging(void) { return 0; }
+bool hal_charging(void) { return false; }
 #define FICR(off) (*(volatile unsigned int *)(0x10000000u + (off)))
 void hal_sysinfo(char *o, int n) {  /* lee los registros FICR del chip Nordic (solo lectura) */
   snprintf(o, n, "SoC: nRF%X, 64 MHz\nRAM: %u KB\nFlash: %u KB + 4 MB SPI\nDisplay: 240x240", FICR(0x100), FICR(0x10C), FICR(0x110)); }
