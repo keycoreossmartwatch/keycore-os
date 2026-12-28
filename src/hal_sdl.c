@@ -40,7 +40,7 @@ static void ps_poll(void) {  /* bateria y cargador REALES: /sys/class/power_supp
       snprintf(p, sizeof p, "/sys/class/power_supply/%s/online", e->d_name); if (rdf(p, b, sizeof b) && atoi(b) == 1) ac = 1; } }
   closedir(d); if (cap >= 0) bat = cap; pwr = ac || chg; }
 int hal_battery(void) { ps_poll(); return bat; }
-int hal_charging(void) { ps_poll(); return pwr; }
+bool hal_charging(void) { ps_poll(); return pwr; }
 void hal_sysinfo(char *o, int n) {  /* datos REALES del equipo donde corre; lectura local, no se envia nada */
   char cpu[96] = "?", l[256]; long kb = 0; FILE *f = fopen("/proc/cpuinfo", "r");
   if (f) { while (fgets(l, sizeof l, f)) if (!strncmp(l, "model name", 10)) { char *c = strchr(l, ':');

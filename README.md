@@ -1,35 +1,96 @@
-# Keycore OS 1.0
+# Keycore OS
 
-A smartwatch UI/OS written in C on top of LVGL, targeting the PineTime (nRF52832, 64 KB RAM, 512 KB flash, 240x240 display).
-License: MIT. No telemetry, no network code.
+A small, fast, private smartwatch OS written in C on LVGL 8.3. MIT licensed.
 
-Apps: clock + alarm, stopwatch, torch, notes (QWERTY), calendar (events and birthdays), Bluetooth, themes, settings, KeyRUN, 5098, Blocks.
-Launchers: Keycore Default (wheel) and Classic (tiles). Languages: EN, ES, FR, PT, RU, ID, DE (chosen in first-run setup).
+- **Keycore 1.5**: the ESP32-S3 build (`esp32s3/`), new in this release.
+- **KeyCore OS 1.0**: the PineTime-targeted build and the SDL desktop simulator.
 
-## Status
-| Item | State |
+**No WiFi. No network code. No telemetry. No accounts.** You can verify it:
+`./check.sh` greps the sources for network and telemetry code.
+
+## Hardware status (honest table)
+
+| Hardware | Status |
 |---|---|
-| UI and apps | Implemented; runs as a Linux desktop preview (SDL2 window) |
-| Desktop Bluetooth (BlueZ) | Implemented: scan, brand-name decoding, pairing request, persistent reconnect |
-| PineTime hardware layer (display, touch, button, charger, battery, RTC, flash, BLE) | NOT implemented |
-| Size on the PineTime target | Flash 311 KB of 464 KB; static RAM 57 KB of 64 KB (44 KB LVGL pool) |
-| Tested on a real PineTime | No |
-| Flashable firmware | None is published, on purpose |
+| ES3C28P, 2.8" 240x320, ESP32-S3 N16R8 | **Tested** on a real board: display, touch, Bluetooth LE scan, clock, storage, all apps |
+| LilyGo T-Watch S3 (ESP32-S3) | **Same SoC as the board above. Port in progress, not tested on the watch.** A profile is included (`esp32s3/boards/t_watch_s3.h`); its pins come from memory and must be checked against LilyGo's `utilities.h`. The AXP2101 PMU is not implemented yet. **Testers wanted.** |
+| Generic ESP32-S3 + 2.8" ILI9341-style SPI panel + FT6336 | Profile `generic_2_8.h`, untested |
+| PineTime (nRF52832) | SDL simulator and ARM compile check: builds for Cortex-M4F (351 KB flash, 59 KB static RAM, LVGL pool 39 KB). Needs a hardware layer (display, touch, BLE drivers), contributions welcome. `src/main_pinetime.c` is an old unused stub, excluded from the build |
 
-## Install the desktop preview (Linux x86_64, built on Lubuntu 26.04)
-    curl -L -o keycore-os-1.0.run https://github.com/keycoreossmartwatch/keycore-os/releases/download/v1.0/keycore-os-1.0.run
-    sh keycore-os-1.0.run
-    keycore-os
-The installer needs libsdl2 and BlueZ (it installs them on Debian/Ubuntu). The binary needs a glibc at least as new as the build machine's.
+If you run it on other hardware, please report the result, good or bad.
 
-## Build from source
-    ./setup.sh && make -j$(nproc) && ./kos
-Requires build-essential, git, libsdl2-dev. Keys: Esc = watch button, F2 = charging animation preview, F2 = charging animation preview, F2 = charging animation preview, F2 = charging animation preview, F3 = lock, F4 = touch on/off, arrows/Space = games, mouse wheel = wheels.
+> **Keycore 1.5 is out** (ESP32-S3 build). Release notes: [CHANGELOG.md](CHANGELOG.md)
 
-## PineTime size check
-    sudo apt install gcc-arm-none-eabi libnewlib-arm-none-eabi
-    ./check.sh
-See docs/PORTING.md for the hardware porting contract.
+### [▶ Device list: boards, watches, processors and minimum specs (COMPATIBILITY.md)](COMPATIBILITY.md)
 
-## Privacy
-No telemetry and no network code. The Bluetooth app renames the host adapter to "KeycoreWatch1.0" while it is open and restores the default name on exit.
+<details>
+<summary><b>▶ List (click to open)</b></summary>
+
+| Device / processor | Status |
+|---|---|
+| ES3C28P 2.8" 240x320, ESP32-S3 N16R8 | Tested on real hardware |
+| LilyGo T-Watch S3 (ESP32-S3) | Same SoC as the tested board. Profile included, **ready for testers** |
+| Generic ESP32-S3 + 2.8" SPI panel + FT6336 touch | Profile included, ready for testers |
+| ESP32-S3 (Xtensa LX7, 240 MHz) | Tested |
+| PineTime (nRF52832, Cortex-M4F) | Simulator and ARM compile check (351 KB flash, 59 KB RAM). Hardware layer wanted |
+| Linux desktop (SDL2 simulator) | Tested |
+
+Minimum specs and details: [COMPATIBILITY.md](COMPATIBILITY.md).
+</details>
+
+## Features
+
+- Two launchers: Keycore Default (wheel) and Classic (tiles).
+- Clock with alarm, stopwatch, torch, notes, calendar, calculator, themes, settings.
+- Bluetooth LE scan showing device names, never raw MAC addresses.
+- Games: KeyRUN (snake), 5098, Blocks, Pong, **Eco** (memory), **Ricochet** (bricks),
+  **Tremor** (minesweeper), **Quad** (connect four against the watch).
+- Seven languages: EN, ES, FR, PT, RU, ID, DE.
+- PIN lock, brightness, manual time setting with fine trim (ms/day), storage screen
+  with real chip data, power off.
+- Error/recovery screen that shows the real reason for a crash.
+
+## Build (ESP32-S3)
+
+Requirements: ESP-IDF **v5.1.2**, Linux.
+
+    git clone https://github.com/keycoreossmartwatch/keycore-os.git
+    cd keycore-os
+    ./setup.sh                 # fetches LVGL
+    . ~/esp/esp-idf/export.sh  # adjust to your ESP-IDF path
+    cd esp32s3
+    idf.py set-target esp32s3
+    idf.py build flash monitor
+
+Board pin profiles are in `esp32s3/boards/`. Porting notes: `docs/PORTING.md`.
+There are no prebuilt binaries yet; build from source.
+
+## Simulator
+
+    ./setup.sh
+    make kos && ./kos          # SDL desktop simulator
+    ./check.sh                 # telemetry grep + Cortex-M4F compile and size check
+
+## Known limits
+
+- The ES3C28P has no battery-backed RTC: after a total power loss the watch asks
+  for the time. The crystal drifts about 0.5 to 2 s/day; the trim setting
+  compensates after calibration. An external PCF8563 / DS3231 on the touch I2C bus
+  is supported.
+- The ES3C28P battery level is not measured (shows "USB"). Other boards use the
+  profile's own battery source.
+- No NTP and no time over BLE: Android does not send it, and iOS time sync is only logged.
+- Game records are kept in RAM and are lost on reboot.
+- Power off uses deep sleep; the BOOT button wakes it, touch wake is not guaranteed.
+
+## Reporting problems
+
+Please open an issue on GitHub, or tell us where you found the project (Reddit or
+Discord). Include your board, ESP-IDF version and the serial log. Bad news is
+welcome: it makes the port better.
+
+## Licence
+
+MIT, see `LICENSE`. Third-party components: `THIRD_PARTY_LICENSES.md`. Contributing: `CONTRIBUTING.md`. Contributing: `CONTRIBUTING.md`. Contributing: `CONTRIBUTING.md`.
+LilyGo, T-Watch, PineTime and Pine64 are trademarks of their owners; this project
+is not affiliated with them.

@@ -4,9 +4,51 @@
 
 static lv_obj_t *mkta(int h) { lv_obj_t *ta = lv_textarea_create(page); lv_obj_set_size(ta, 232, h); lv_obj_align(ta, LV_ALIGN_TOP_MID, 0, 4);
   lv_obj_set_style_bg_color(ta, PANEL, 0); lv_obj_set_style_text_color(ta, FG, 0); lv_obj_set_style_text_font(ta, &kf14, 0); lv_obj_set_style_border_color(ta, ACC, 0); g_ta = ta; return ta; }
+/* KOS_KB */
+#include <string.h>
+LV_FONT_DECLARE(kf14);
+static const char *KR[7][6] = {
+  {"qwertyuiop","asdfghjkl","zxcvbnm","QWERTYUIOP","ASDFGHJKL","ZXCVBNM"},
+  {"qwertyuiop","asdfghjklñ","zxcvbnm","QWERTYUIOP","ASDFGHJKLÑ","ZXCVBNM"},
+  {"azertyuiop","qsdfghjklm","wxcvbnéèà","AZERTYUIOP","QSDFGHJKLM","WXCVBNÉÈÀ"},
+  {"qwertyuiop","asdfghjklç","zxcvbnmãé","QWERTYUIOP","ASDFGHJKLÇ","ZXCVBNMÃÉ"},
+  {"йцукенгшщзх","фывапролджэ","ячсмитьбюъ","ЙЦУКЕНГШЩЗХ","ФЫВАПРОЛДЖЭ","ЯЧСМИТЬБЮЪ"},
+  {"qwertyuiop","asdfghjkl","zxcvbnm","QWERTYUIOP","ASDFGHJKL","ZXCVBNM"},
+  {"qwertzuiopü","asdfghjklöä","yxcvbnmß","QWERTZUIOPÜ","ASDFGHJKLÖÄ","YXCVBNMß"}};
+static char kb_buf[2][320]; static const char *kb_map[2][64]; static lv_btnmatrix_ctrl_t kb_ctl[2][64], kb_ctl_sym[64];
+static const char *KB_SYM[] = {"1","2","3","4","5","6","7","8","9","0","\n","@","#","$","%","&","*","+","=","(",")","\n","-","_","!","?",":",";","/","'","<","\n","abc",","," ",".","Enter",""};
+static void kb_build(int up, int lg) {
+  const char **r = KR[lg] + (up ? 3 : 0); char *b = kb_buf[up]; const char **m = kb_map[up]; int n = 0;
+  for (int row = 0; row < 3; row++) {
+    if (row == 2) m[n++] = up ? "abc" : "ABC";
+    for (const unsigned char *p = (const unsigned char *)r[row]; *p;) { int l = *p < 0x80 ? 1 : *p < 0xE0 ? 2 : *p < 0xF0 ? 3 : 4; m[n++] = b; for (int i = 0; i < l && *p; i++) *b++ = *p++; *b++ = 0; }
+    if (row == 2) m[n++] = "<";
+    m[n++] = "\n"; }
+  m[n++] = "123"; m[n++] = ","; m[n++] = " "; m[n++] = "."; m[n++] = "Enter"; m[n++] = ""; }
+static void kb_ctrl(const char **m, lv_btnmatrix_ctrl_t *c) { int n = 0;
+  for (int i = 0; m[i][0]; i++) { const char *t = m[i]; if (t[0] == '\n') continue; int w = 1;
+    if (!strcmp(t, "ABC") || !strcmp(t, "abc") || !strcmp(t, "123") || !strcmp(t, "<")) w = 2; else if (!strcmp(t, " ")) w = 4; else if (!strcmp(t, "Enter")) w = 3;
+    c[n++] = (lv_btnmatrix_ctrl_t)w; } }
+static void kb_ev(lv_event_t *e) {
+  lv_obj_t *kb = lv_event_get_target(e); uint16_t id = lv_btnmatrix_get_selected_btn(kb); if (id == LV_BTNMATRIX_BTN_NONE) return;
+  const char *t = lv_btnmatrix_get_btn_text(kb, id); if (!t) return; lv_obj_t *ta = lv_keyboard_get_textarea(kb); if (!ta) return;
+  if (!strcmp(t, "ABC")) lv_keyboard_set_mode(kb, LV_KEYBOARD_MODE_USER_2);
+  else if (!strcmp(t, "abc")) lv_keyboard_set_mode(kb, LV_KEYBOARD_MODE_USER_1);
+  else if (!strcmp(t, "123")) lv_keyboard_set_mode(kb, LV_KEYBOARD_MODE_USER_3);
+  else if (!strcmp(t, "<")) lv_textarea_del_char(ta);
+  else if (!strcmp(t, "Enter")) lv_textarea_add_char(ta, '\n');
+  else { lv_textarea_add_text(ta, t); if (lv_keyboard_get_mode(kb) == LV_KEYBOARD_MODE_USER_2) lv_keyboard_set_mode(kb, LV_KEYBOARD_MODE_USER_1); } }
+static void kb_tr(lv_obj_t *kb) {
+  int lg = (sv.lang < 0 || sv.lang > 6) ? 0 : sv.lang; kb_build(0, lg); kb_build(1, lg);
+  kb_ctrl(kb_map[0], kb_ctl[0]); kb_ctrl(kb_map[1], kb_ctl[1]); kb_ctrl(KB_SYM, kb_ctl_sym);
+  lv_keyboard_set_map(kb, LV_KEYBOARD_MODE_USER_1, kb_map[0], kb_ctl[0]); lv_keyboard_set_map(kb, LV_KEYBOARD_MODE_USER_2, kb_map[1], kb_ctl[1]);
+  lv_keyboard_set_map(kb, LV_KEYBOARD_MODE_USER_3, KB_SYM, kb_ctl_sym); lv_keyboard_set_mode(kb, LV_KEYBOARD_MODE_USER_1);
+  lv_obj_remove_event_cb(kb, lv_keyboard_def_event_cb); lv_obj_add_event_cb(kb, kb_ev, LV_EVENT_VALUE_CHANGED, NULL); }
 static lv_obj_t *mkkb(lv_obj_t *ta, int h) { lv_obj_t *kb = lv_keyboard_create(page); lv_obj_set_size(kb, 240, h); lv_obj_align(kb, LV_ALIGN_BOTTOM_MID, 0, 0); lv_keyboard_set_textarea(kb, ta);
   lv_obj_set_style_bg_color(kb, BG, 0); lv_obj_set_style_bg_color(kb, PANEL, LV_PART_ITEMS); lv_obj_set_style_text_color(kb, FG, LV_PART_ITEMS);
-  lv_obj_set_style_text_font(kb, &lv_font_montserrat_14, LV_PART_ITEMS); return kb; }
+  if (sv.touch) { kb_tr(kb); lv_obj_set_style_text_font(kb, &kf14, LV_PART_ITEMS); lv_obj_set_style_text_font(ta, &kf14, 0); }
+  else lv_obj_set_style_text_font(kb, &lv_font_montserrat_14, LV_PART_ITEMS);
+  return kb; }
 
 /* notas con teclado QWERTY (tambien acepta tu teclado fisico) */
 static void note_cb(lv_event_t *e) { snprintf(sv.note, sizeof sv.note, "%s", lv_textarea_get_text(lv_event_get_target(e))); save(); }

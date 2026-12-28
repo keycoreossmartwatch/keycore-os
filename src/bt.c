@@ -1,8 +1,15 @@
+/* KOS_BTNAME */
+#ifdef ESP_PLATFORM
+#define KOS_BTNAME "Keycore 1.5"
+#else
+#define KOS_BTNAME "KeycoreWatch1.0"
+#endif
 #include <math.h>
 #include <stdlib.h>
 #include <stdio.h>
 #include <string.h>
 #include "kos.h"
+void ui_set_parent(void (*f)(void));
 #define MAXR 6
 typedef struct { char label[32], addr[18]; int rssi, own, live; } Row;
 static lv_obj_t *st, *rw[MAXR], *rn[MAXR], *rs[MAXR], *rx[MAXR];
@@ -34,7 +41,7 @@ static void bt_sw(lv_event_t *e) { sv.ble = lv_obj_has_state(lv_event_get_target
 static void scan_cb(lv_event_t *e) { (void)e; if (sv.ble) hal_ble_scan_start(); }
 static void dist_cb(lv_event_t *e) { (void)e; ui_bt_dist(); }
 void ui_bt(void) {
-  new_page(); title(page, "Bluetooth"); pairing = 0; hold = 0; nr = 0;
+  ui_set_parent(NULL); new_page(); title(page, "Bluetooth"); pairing = 0; hold = 0; nr = 0;
   if (!hal_ble_available()) { lv_obj_t *l = mk_label(page, &kf14, FG); lv_label_set_text(l, T(S_BTNA)); lv_obj_center(l); return; }
   lv_obj_t *r = mk_label(page, &kf14, FG); lv_label_set_text(r, "Bluetooth"); lv_obj_set_pos(r, 14, 40);
   lv_obj_t *sw = lv_switch_create(page); lv_obj_align(sw, LV_ALIGN_TOP_RIGHT, -14, 36); if (sv.ble) lv_obj_add_state(sw, LV_STATE_CHECKED);
@@ -43,7 +50,7 @@ void ui_bt(void) {
   lv_obj_t *dbt = btn(page, "", 108, dist_cb); lv_obj_set_size(dbt, 108, 32); lv_obj_set_pos(dbt, 124, 64);
   { char dl[56], mv[16]; if (sv.bt_maxm) snprintf(mv, sizeof mv, "%d m", sv.bt_maxm); else snprintf(mv, sizeof mv, "-"); snprintf(dl, sizeof dl, "%s: %s", T(S_DIST), mv);
     lv_obj_t *l = lv_obj_get_child(dbt, 0); lv_obj_set_style_text_font(l, &kf12, 0); lv_label_set_text(l, dl); }
-  lv_obj_t *vis = mk_label(page, &kf12, ACC); setf(vis, "%s KeycoreWatch1.0", T(S_VISIBLE)); lv_obj_set_pos(vis, 10, 102);
+  lv_obj_t *vis = mk_label(page, &kf12, ACC); setf(vis, "%s %s", T(S_VISIBLE), KOS_BTNAME); lv_obj_set_pos(vis, 10, 102);
   st = mk_label(page, &kf12, FG); lv_label_set_long_mode(st, LV_LABEL_LONG_DOT); lv_obj_set_size(st, 220, 20); lv_obj_set_pos(st, 10, 124);
   lv_obj_t *c = lv_obj_create(page); lv_obj_set_size(c, 232, 88); lv_obj_set_pos(c, 4, 150); lv_obj_set_style_bg_opa(c, LV_OPA_TRANSP, 0); lv_obj_set_style_border_width(c, 0, 0);
   lv_obj_set_style_pad_all(c, 2, 0); lv_obj_set_style_pad_row(c, 4, 0); lv_obj_set_scrollbar_mode(c, LV_SCROLLBAR_MODE_OFF); lv_obj_set_flex_flow(c, LV_FLEX_FLOW_COLUMN);
@@ -61,7 +68,7 @@ static lv_obj_t *dta;
 static void dsave_cb(lv_event_t *e) { (void)e; int v = atoi(lv_textarea_get_text(dta)); if (v < 0) v = 0; if (v > 100) v = 100; sv.bt_maxm = v; save(); ui_bt(); }
 static void dany_cb(lv_event_t *e) { (void)e; sv.bt_maxm = 0; save(); ui_bt(); }
 void ui_bt_dist(void) {
-  new_page(); title(page, T(S_DIST)); char b[8]; snprintf(b, sizeof b, "%d", sv.bt_maxm ? sv.bt_maxm : 5);
+  ui_set_parent(ui_bt); new_page(); title(page, T(S_DIST)); char b[8]; snprintf(b, sizeof b, "%d", sv.bt_maxm ? sv.bt_maxm : 5);
   dta = lv_textarea_create(page); g_ta = dta; lv_obj_set_size(dta, 100, 40); lv_obj_set_pos(dta, 12, 40); lv_textarea_set_one_line(dta, true); lv_textarea_set_max_length(dta, 3);
   lv_textarea_set_accepted_chars(dta, "0123456789"); lv_textarea_set_text(dta, b);
   lv_obj_set_style_bg_color(dta, PANEL, 0); lv_obj_set_style_text_color(dta, FG, 0); lv_obj_set_style_text_font(dta, &kf16, 0); lv_obj_set_style_border_color(dta, ACC, 0);

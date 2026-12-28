@@ -17,7 +17,7 @@ set -- $(arm-none-eabi-size pinetime.elf | awk 'NR==2{print $1+$2, $2+$3}'); FL=
 [ "$RM" -le 61440 ] && ok "RAM estatica: $((RM/1024)) KB, deja 4 KB o mas para la pila" || bad "RAM estatica: $((RM/1024)) KB"
 if [ -f pinetime/hal_pinetime.c ]; then ok "capa de hardware del PineTime presente"
 else warn "FALTA pinetime/hal_pinetime.c: pantalla, tactil, boton, cargador, bateria, hora, guardado y BLE NO estan implementados (solo hay un stub)"; HW=1; fi
-warn "enlazado en 0x0 sin bootloader: pisaria el bootloader de fabrica; NO es compatible con el arranque por MCUboot (aplicacion en 0x8000)"
+warn "linked at 0x8100 for MCUboot slot 0, no imgtool header added: sign it before flashing. A hardware layer is still needed"
 B=keycore-os-1.0-pinetime-DEVONLY; rm -rf "$B" "$B.tar.gz"; mkdir "$B"
 cp pinetime.elf keycore.bin pinetime.map "$B/" 2>/dev/null
 cat > "$B/LEEME-DEVONLY.txt" <<'TXT'

@@ -19,3 +19,15 @@ publish.sh
 pt_build.log
 selftest.log
 size-report.txt
+esp32s3/build/
+esp32s3/sdkconfig
+esp32s3/sdkconfig.old
+esp32s3/main/build_epoch.h
+*.bak*
+build.log
+pinetime.elf
+*.tar.gz
+keycore.bin
+size.elf
+pinetime.map
+sdl.log
