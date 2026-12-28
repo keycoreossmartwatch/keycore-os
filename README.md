@@ -16,7 +16,7 @@ A small, fast, private smartwatch OS written in C on LVGL 8.3. MIT licensed.
 | **ES3C28P** (2.8" 240x320, ESP32-S3 N16R8) | Xtensa LX7 | **Compatible (Tested)** | Tested on real hardware: display, touch, Bluetooth LE scan, clock, storage, and all apps. |
 | **LilyGo T-Watch S3** (ESP32-S3) | Xtensa LX7 | **Compatible (Beta)** | Compatible and in active development. Shares the same ESP32-S3 SoC and includes the `esp32s3/boards/t_watch_s3.h` profile. Not yet verified on physical watch hardware; pin mapping still needs checking against LilyGo's `utilities.h`, and AXP2101 PMU support is pending. |
 | **Generic ESP32-S3** (2.8" ILI9341 SPI + FT6336) | Xtensa LX7 | **Compatible** | Includes the `generic_2_8.h` board profile (hardware feedback welcome). |
-| **PineTime** (nRF52832) | ARM Cortex-M4F | **Beta** | Compiles for Cortex-M4F (351 KB flash, 59 KB static RAM, LVGL pool 39 KB) and runs on the SDL simulator. Hardware drivers (display, touch, BLE) are still needed; PRs welcome. `src/main_pinetime.c` is an old unused stub excluded from the build. |
+| **PineTime** (nRF52832) | ARM Cortex-M4F | **In development** | Compiles for Cortex-M4F (351 KB flash, 59 KB static RAM, LVGL pool 39 KB) and runs on the SDL simulator. Hardware drivers (display, touch, BLE) are still needed; PRs welcome. `src/main_pinetime.c` is an old unused stub excluded from the build. |
 
 
 > **Feedback & Bug Reports:** This is an active solo/indie project. If you test KeyCore OS on any of these boards and hit a bug, pin mismatch, or glitch, please open a GitHub Issue with your board details and logs so I can fix it!
