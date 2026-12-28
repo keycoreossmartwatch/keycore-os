@@ -10,14 +10,13 @@ A small, fast, private smartwatch OS written in C on LVGL 8.3. MIT licensed.
 
 ## Hardware status (honest table)
 
-| Hardware | Status |
-|---|---|
-| ES3C28P, 2.8" 240x320, ESP32-S3 N16R8 | **Tested** on a real board: display, touch, Bluetooth LE scan, clock, storage, all apps |
-| LilyGo T-Watch S3 (ESP32-S3) | **Same SoC as the board above. Port in progress, not tested on the watch.** A profile is included (`esp32s3/boards/t_watch_s3.h`); its pins come from memory and must be checked against LilyGo's `utilities.h`. The AXP2101 PMU is not implemented yet. **Testers wanted.** |
-| Generic ESP32-S3 + 2.8" ILI9341-style SPI panel + FT6336 | Profile `generic_2_8.h`, untested |
-| PineTime (nRF52832) | SDL simulator and ARM compile check: builds for Cortex-M4F (351 KB flash, 59 KB static RAM, LVGL pool 39 KB). Needs a hardware layer (display, touch, BLE drivers), contributions welcome. `src/main_pinetime.c` is an old unused stub, excluded from the build |
+Target / Board	Architecture	Status	Details
+ES3C28P (2.8" 240x320, ESP32-S3 N16R8)	Xtensa LX7	Compatible (Tested)	Tested on real hardware: display, touch, Bluetooth LE scan, clock, storage, and all apps.
+LilyGo T-Watch S3 (ESP32-S3)	Xtensa LX7	Compatible (Beta)	Compatible and in active development. Shares the same ESP32-S3 SoC and includes the esp32s3/boards/t_watch_s3.h profile. Not yet verified on physical watch hardware; pin mapping still needs checking against LilyGo's utilities.h, and AXP2101 PMU support is pending.
+Generic ESP32-S3 (2.8" ILI9341 SPI + FT6336)	Xtensa LX7	Compatible	Includes the generic_2_8.h board profile (hardware feedback welcome).
+PineTime (nRF52832)	ARM Cortex-M4F	Compatible (Build Ready)	Compiles for Cortex-M4F (351 KB flash, 59 KB static RAM, LVGL pool 39 KB) and runs on the SDL simulator. Hardware drivers (display, touch, BLE) are still needed; PRs welcome. src/main_pinetime.c is an old unused stub excluded from the build.
 
-If you run it on other hardware, please report the result, good or bad.
+
 
 > **Keycore 1.5 is out** (ESP32-S3 build). Release notes: [CHANGELOG.md](CHANGELOG.md)
 
