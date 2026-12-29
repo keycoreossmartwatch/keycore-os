@@ -40,3 +40,7 @@ before redistributing binaries.
 `src/kf*.c` and `src/kic*.c` are bitmap font and icon data compiled into the firmware.
 If you generated them from a font with its own licence, add that licence here
 before redistributing binaries.
+
+## Hardware data used for the T-Watch S3 bring-up tool
+- LilyGoLib (https://github.com/Xinyuan-LilyGO/LilyGoLib), MIT, Copyright (c) 2025 Xinyuan-LilyGO Electronics: pin numbers (data only).
+- XPowersLib (https://github.com/lewisxhe/XPowersLib), MIT: AXP2101 I2C address and register map (data only). No source code was copied.
