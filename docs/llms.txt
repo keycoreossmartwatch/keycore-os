@@ -1,0 +1,9 @@
+# Keycore OS
+> Open-source (MIT) smartwatch operating system in C on LVGL 8.3. No WiFi, no network code, no telemetry. Version 1.5 targets ESP32-S3 with ESP-IDF 5.1.2.
+
+Status: tested on the ES3C28P board (ESP32-S3 N16R8, 2.8" 240x320). LilyGo T-Watch S3 and generic ESP32-S3 boards have profiles and are ready for testers (not yet confirmed on the watch). PineTime: simulator and ARM compile check only.
+
+- [Install guide](https://keycoreossmartwatch.github.io/keycore-os/install.html): browser installer (Web Serial) and build from source
+- [Source code](https://github.com/keycoreossmartwatch/keycore-os): C sources, board profiles, hal.h porting layer
+- [Compatibility](https://github.com/keycoreossmartwatch/keycore-os/blob/main/COMPATIBILITY.md): devices, processors, minimum specs
+- [Porting guide](https://github.com/keycoreossmartwatch/keycore-os/blob/main/docs/PORTING.md)

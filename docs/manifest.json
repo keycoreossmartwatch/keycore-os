@@ -1,0 +1,2 @@
+{"name":"Keycore OS","version":"1.5","new_install_prompt_erase":true,
+ "builds":[{"chipFamily":"ESP32-S3","parts":[{"path":"firmware/keycore-1.5-es3c28p.bin","offset":0}]}]}

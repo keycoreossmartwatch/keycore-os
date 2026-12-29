@@ -1,0 +1,38 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Install Keycore OS on ESP32-S3: step by step</title>
+<meta name="description" content="Install Keycore OS 1.5 on an ESP32-S3 smartwatch board from your browser with Web Serial, or build it from source with ESP-IDF 5.1.2.">
+<link rel="canonical" href="https://keycoreossmartwatch.github.io/keycore-os/install.html"><link rel="stylesheet" href="style.css">
+<script type="module" src="https://unpkg.com/esp-web-tools@10/dist/web/install-button.js?module"></script></head><body><div class="w">
+<nav><b><a href="index.html" style="color:inherit">Keycore OS</a></b><div><a href="index.html">Home</a><a href="https://github.com/keycoreossmartwatch/keycore-os">GitHub</a></div></nav>
+<h1>Install Keycore OS 1.5</h1>
+<h2>Option 1: from your browser (ES3C28P, about 2 minutes)</h2>
+<p class="note">The ready-made image uses the pin map of the <b>ES3C28P</b> board (the tested one). For other boards, build from source with that board's profile (Option 2), because the display pins differ.</p>
+<ol><li>Use <b>Chrome or Edge on a computer</b> (Web Serial is not available in Firefox or Safari).</li>
+<li>Connect the board with a USB cable that carries <b>data</b>, not only power.</li>
+<li>Press the button, choose the serial port (<code>USB JTAG/serial</code>) and confirm. Choose <i>Erase</i> for a clean install.</li>
+<li>Wait until it says <b>Installation complete</b>. The board restarts into the setup wizard: choose a language, then set the time.</li></ol>
+<p><esp-web-install-button manifest="manifest.json"><button slot="activate" class="btn p">Install Keycore OS 1.5</button>
+<span slot="unsupported">Your browser has no Web Serial. Use Chrome or Edge on a computer.</span>
+<span slot="not-allowed">Web Serial needs HTTPS. Open the https:// address of this page.</span></esp-web-install-button></p>
+<p>Check the download: <a href="firmware/SHA256SUMS">SHA256SUMS</a> and <a href="firmware/NOTICE.txt">licence notice</a>.</p>
+<h3>If the port does not appear</h3>
+<ul><li>Try another cable or USB port. Hold <b>BOOT</b>, tap <b>RESET</b>, release BOOT, then try again.</li>
+<li>Linux: <code>sudo usermod -aG dialout $USER</code> and log in again; if needed <code>sudo modprobe cdc_acm</code>.</li>
+<li>After "Power off" in Settings the USB port disappears (deep sleep). Press RESET.</li></ul>
+<h2>Option 2: build from source (Linux, ESP-IDF 5.1.2)</h2>
+<pre>git clone https://github.com/keycoreossmartwatch/keycore-os.git
+cd keycore-os
+./setup.sh                    # fetches LVGL
+. ~/esp/esp-idf/export.sh     # adjust to your ESP-IDF path
+cd esp32s3
+idf.py set-target esp32s3
+idf.py build flash monitor</pre>
+<p>Board profiles live in <code>esp32s3/boards/</code> (<code>es3c28p.h</code>, <code>t_watch_s3.h</code>, <code>generic_2_8.h</code>).
+Step-by-step guides for the LilyGo T-Watch S3 and generic ESP32-S3 boards are being finalized. They are <b>ready for testers</b>: pins were written from LilyGo's public documentation and still need confirmation on the watch, and the AXP2101 power chip is not implemented yet.
+Please <a href="https://github.com/keycoreossmartwatch/keycore-os/issues">report what you see</a>.</p>
+<h2>Good to know</h2>
+<ul><li>Without a battery-backed RTC the watch asks for the time after a total power loss.</li>
+<li>Game records are kept in RAM and reset on reboot.</li>
+<li>Minimum reference: ESP32-S3, 16 MB flash, 8 MB PSRAM. See <a href="https://github.com/keycoreossmartwatch/keycore-os/blob/main/COMPATIBILITY.md">COMPATIBILITY.md</a>.</li></ul>
+<footer>MIT licensed. The installer script is loaded from unpkg.com (ESP Web Tools, Apache-2.0). Everything else on this site is static and tracker-free.</footer>
+</div></body></html>

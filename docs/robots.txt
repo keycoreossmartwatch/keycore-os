@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://keycoreossmartwatch.github.io/keycore-os/sitemap.xml

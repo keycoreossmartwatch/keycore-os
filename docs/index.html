@@ -1,0 +1,27 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Keycore OS: private open-source smartwatch OS for ESP32-S3</title>
+<meta name="description" content="Keycore OS is a fast, private, open-source smartwatch operating system written in C on LVGL. No WiFi, no telemetry. Runs on ESP32-S3 (tested on ES3C28P, LilyGo T-Watch S3 profile ready for testers). Install from your browser.">
+<link rel="canonical" href="https://keycoreossmartwatch.github.io/keycore-os/"><link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Keycore OS","applicationCategory":"OperatingSystem","operatingSystem":"ESP32-S3 (ESP-IDF 5.1)","softwareVersion":"1.5","license":"https://opensource.org/license/mit","codeRepository":"https://github.com/keycoreossmartwatch/keycore-os","url":"https://keycoreossmartwatch.github.io/keycore-os/","description":"Private open-source smartwatch OS in C on LVGL 8.3 with no network code and no telemetry.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+</head><body><div class="w">
+<nav><b>Keycore OS</b><div><a href="install.html">Install</a><a href="#hardware">Hardware</a><a href="https://github.com/keycoreossmartwatch/keycore-os">GitHub</a></div></nav>
+<section class="hero"><h1>A smartwatch OS<br>that keeps quiet.</h1>
+<p>Keycore OS is a fast, open-source smartwatch operating system written in C on LVGL. No WiFi, no accounts, no telemetry. Version 1.5 runs on ESP32-S3.</p>
+<a class="btn p" href="install.html">Install in your browser</a><a class="btn" href="https://github.com/keycoreossmartwatch/keycore-os">View source</a></section>
+<div class="grid">
+<div class="card"><h3>Private by design</h3><p>The source contains no network or telemetry code, and <code>check.sh</code> lets you verify it yourself.</p></div>
+<div class="card"><h3>Fast and small</h3><p>The whole firmware image is about 1 MB. Touch is filtered against ghost presses, and one back arrow always works.</p></div>
+<div class="card"><h3>Real apps</h3><p>Clock and alarm, stopwatch, torch, notes, calendar, calculator, Bluetooth LE scan with device names, themes and settings.</p></div>
+<div class="card"><h3>Games</h3><p>KeyRUN, 5098, Blocks, Pong, plus Eco (memory), Ricochet (bricks), Tremor (minesweeper) and Quad (connect four vs the watch).</p></div>
+<div class="card"><h3>Your time, your way</h3><p>Set the time by hand, trim the clock in ms per day, and add an optional PCF8563 or DS3231 RTC.</p></div>
+<div class="card"><h3>Seven languages</h3><p>English, Spanish, French, Portuguese, Russian, Indonesian and German.</p></div>
+</div>
+<h2 id="hardware">Hardware</h2>
+<table><tr><th>Device</th><th>Status</th></tr>
+<tr><td>ES3C28P 2.8" 240x320 (ESP32-S3 N16R8)</td><td>Tested on real hardware, browser installer available</td></tr>
+<tr><td>LilyGo T-Watch S3 (ESP32-S3)</td><td>Same SoC as the tested board. Profile included, ready for testers</td></tr>
+<tr><td>Generic ESP32-S3 + 2.8" SPI panel + FT6336</td><td>Profile included, ready for testers</td></tr>
+<tr><td>PineTime (nRF52832)</td><td>Simulator and ARM compile check. A hardware layer is wanted</td></tr></table>
+<p class="note">Tried it on another board? Good or bad, please <a href="https://github.com/keycoreossmartwatch/keycore-os/issues">tell us</a>. Reports make the port better.</p>
+<footer>Keycore OS is MIT licensed. LilyGo, T-Watch, PineTime and Pine64 are trademarks of their owners and are named only to describe hardware; this project is not affiliated with them. The name and logo "Keycore" are covered by the <a href="https://github.com/keycoreossmartwatch/keycore-os/blob/main/TRADEMARK.md">trademark policy</a>. This site is static: no cookies, no analytics.</footer>
+</div></body></html>

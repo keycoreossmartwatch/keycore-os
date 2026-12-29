@@ -1,0 +1,20 @@
+:root{--bg:#05070d;--fg:#e6edf7;--mut:#8a97ad;--acc:#00e5ff;--acc2:#7c4dff;--card:#0c111c;--line:#1b2536}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(900px 500px at 80% -10%,#1a1450 0,transparent 60%),radial-gradient(700px 400px at 0 10%,#06324a 0,transparent 60%),var(--bg);color:var(--fg);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.w{max-width:960px;margin:0 auto;padding:0 20px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
+nav b{letter-spacing:.2em;text-transform:uppercase;font-size:14px}nav a{margin-left:18px;color:var(--mut);font-size:14px}
+.hero{padding:70px 0 40px;text-align:center}
+.hero h1{font-size:clamp(38px,8vw,72px);line-height:1.05;margin:0 0 14px;letter-spacing:-.02em;background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--mut);max-width:620px;margin:0 auto 28px;font-size:18px}
+.btn{display:inline-block;padding:12px 26px;border-radius:999px;border:1px solid var(--acc);color:var(--acc);margin:6px;font-weight:600;cursor:pointer;background:transparent;font-size:16px}
+.btn.p{background:linear-gradient(90deg,var(--acc),var(--acc2));color:#02040a;border:0}.btn:hover{text-decoration:none;filter:brightness(1.15)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:30px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.card h3{margin:0 0 6px;font-size:17px;color:var(--acc)}.card p{margin:0;color:var(--mut);font-size:15px}
+h2{margin:50px 0 10px;font-size:26px}table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:15px}
+th,td{padding:10px 14px;text-align:left;border-bottom:1px solid var(--line)}th{color:var(--acc);font-weight:600}
+code,pre{background:#0a0f19;border:1px solid var(--line);border-radius:8px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px}code{padding:1px 6px}pre{padding:14px;overflow:auto}
+.note{border-left:3px solid var(--acc2);background:var(--card);padding:12px 16px;border-radius:8px;color:var(--mut)}
+footer{margin:60px 0 30px;color:var(--mut);font-size:13px;border-top:1px solid var(--line);padding-top:20px}

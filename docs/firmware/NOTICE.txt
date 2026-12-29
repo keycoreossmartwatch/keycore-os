@@ -1,0 +1,2 @@
+Keycore OS 1.5 for ES3C28P (ESP32-S3). Keycore code: MIT. Contains LVGL (MIT), ESP-IDF (Apache-2.0),
+FreeRTOS (MIT) and NimBLE (Apache-2.0). See THIRD_PARTY_LICENSES.md in the repository.
