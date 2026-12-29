@@ -1,8 +1,43 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Keycore OS: private open-source smartwatch OS for ESP32-S3</title>
-<meta name="description" content="Keycore OS is a fast, private, open-source smartwatch operating system written in C on LVGL. No WiFi, no telemetry. Runs on ESP32-S3 (tested on ES3C28P, LilyGo T-Watch S3 profile ready for testers). Install from your browser.">
+<meta name="description" content="Keycore OS is a fast, private, open-source smartwatch operating system written in C on LVGL. No WiFi, no telemetry. Runs on ESP32-S3 (tested on ES3C28P, LilyGo T-Watch S3 profile port in progress: board profile skeleton, hardware layer wanted). Install from your browser.">
 <link rel="canonical" href="https://keycoreossmartwatch.github.io/keycore-os/"><link rel="stylesheet" href="style.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Keycore OS","applicationCategory":"OperatingSystem","operatingSystem":"ESP32-S3 (ESP-IDF 5.1)","softwareVersion":"1.5","license":"https://opensource.org/license/mit","codeRepository":"https://github.com/keycoreossmartwatch/keycore-os","url":"https://keycoreossmartwatch.github.io/keycore-os/","description":"Private open-source smartwatch OS in C on LVGL 8.3 with no network code and no telemetry.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Keycore OS",
+  "alternateName": "Keycore 1.5",
+  "applicationCategory": "Embedded smartwatch operating system",
+  "operatingSystem": "ESP32-S3 (ESP-IDF 5.1), Linux SDL simulator",
+  "softwareVersion": "1.5",
+  "description": "Open-source smartwatch operating system and touch UI in C on LVGL 8.3 for ESP32-S3. Tested on the ES3C28P board. No telemetry. 16 apps including 9 games. T-Watch S3 and PineTime ports are in progress.",
+  "url": "https://keycoreossmartwatch.github.io/keycore-os/",
+  "downloadUrl": "https://keycoreossmartwatch.github.io/keycore-os/install.html",
+  "license": "https://opensource.org/licenses/MIT",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "programmingLanguage": "C",
+  "codeRepository": "https://github.com/keycoreossmartwatch/keycore-os",
+  "featureList": [
+    "LVGL 8.3 touch UI",
+    "16 apps and games",
+    "PIN lock",
+    "7 interface languages",
+    "Bluetooth LE scan, pair and time sync",
+    "Manual time with drift trim",
+    "No telemetry",
+    "Browser installer (Web Serial)",
+    "Linux SDL simulator"
+  ],
+  "keywords": "smartwatch OS, ESP32-S3, LVGL, open source firmware, no telemetry, ES3C28P, T-Watch S3 port in progress, MIT license",
+  "softwareHelp": "https://github.com/keycoreossmartwatch/keycore-os/blob/main/COMPATIBILITY.md"
+}
+</script>
 </head><body><div class="w">
 <nav><b>Keycore OS</b><div><a href="install.html">Install</a><a href="#hardware">Hardware</a><a href="https://github.com/keycoreossmartwatch/keycore-os">GitHub</a></div></nav>
 <section class="hero"><h1>A smartwatch OS<br>that keeps quiet.</h1>
@@ -19,7 +54,7 @@
 <h2 id="hardware">Hardware</h2>
 <table><tr><th>Device</th><th>Status</th></tr>
 <tr><td>ES3C28P 2.8" 240x320 (ESP32-S3 N16R8)</td><td>Tested on real hardware, browser installer available</td></tr>
-<tr><td>LilyGo T-Watch S3 (ESP32-S3)</td><td>Same SoC as the tested board. Profile included, ready for testers</td></tr>
+<tr><td>LilyGo T-Watch S3 (ESP32-S3)</td><td>Same SoC as the tested board. Profile included, port in progress: board profile skeleton, hardware layer wanted</td></tr>
 <tr><td>Generic ESP32-S3 + 2.8" SPI panel + FT6336</td><td>Profile included, ready for testers</td></tr>
 <tr><td>PineTime (nRF52832)</td><td>Simulator and ARM compile check. A hardware layer is wanted</td></tr></table>
 <p class="note">Tried it on another board? Good or bad, please <a href="https://github.com/keycoreossmartwatch/keycore-os/issues">tell us</a>. Reports make the port better.</p>

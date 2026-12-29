@@ -31,7 +31,7 @@ A small, fast, private smartwatch OS written in C on LVGL 8.3. MIT licensed.
 | Device / processor | Status |
 |---|---|
 | ES3C28P 2.8" 240x320, ESP32-S3 N16R8 | Tested on real hardware |
-| LilyGo T-Watch S3 (ESP32-S3) | Same SoC as the tested board. Profile included, **ready for testers** |
+| LilyGo T-Watch S3 (ESP32-S3) | Same SoC as the tested board. Profile included, **port in progress: board profile skeleton, hardware layer wanted** |
 | Generic ESP32-S3 + 2.8" SPI panel + FT6336 touch | Profile included, ready for testers |
 | ESP32-S3 (Xtensa LX7, 240 MHz) | Tested |
 | PineTime (nRF52832, Cortex-M4F) | Simulator and ARM compile check (351 KB flash, 59 KB RAM). Hardware layer wanted |

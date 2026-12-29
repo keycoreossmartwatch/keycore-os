@@ -9,7 +9,7 @@ board profile included, same SoC as a tested board, not yet run on that exact de
 | Device | SoC | Status | Notes |
 |---|---|---|---|
 | ES3C28P 2.8" 240x320 | ESP32-S3 N16R8 | **Tested** | Display, touch, BLE scan, clock, storage, all apps. Profile `esp32s3/boards/es3c28p.h` |
-| LilyGo T-Watch S3 | ESP32-S3 | **Ready for testers** | Profile `t_watch_s3.h`. Pins were written from memory: compare with LilyGo's `utilities.h`. The AXP2101 power chip is not implemented yet. Please report results |
+| LilyGo T-Watch S3 | ESP32-S3 | **port in progress: board profile skeleton, hardware layer wanted** | Profile `t_watch_s3.h`. Pins were written from memory: compare with LilyGo's `utilities.h`. The AXP2101 power chip is not implemented yet. Please report results |
 | Generic ESP32-S3 + 2.8" SPI panel + FT6336 | ESP32-S3 | Ready for testers | Profile `generic_2_8.h` |
 | PineTime | nRF52832 (Cortex-M4F) | In Development | Builds for Cortex-M4F and fits in memory. Needs a hardware layer (display, touch, BLE drivers). Contributions welcome, see `docs/PORTING.md` |
 | Linux PC | x86-64 | **Tested** | SDL2 simulator (`make kos && ./kos`) |

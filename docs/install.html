@@ -28,7 +28,7 @@ cd esp32s3
 idf.py set-target esp32s3
 idf.py build flash monitor</pre>
 <p>Board profiles live in <code>esp32s3/boards/</code> (<code>es3c28p.h</code>, <code>t_watch_s3.h</code>, <code>generic_2_8.h</code>).
-Step-by-step guides for the LilyGo T-Watch S3 and generic ESP32-S3 boards are being finalized. They are <b>ready for testers</b>: pins were written from LilyGo's public documentation and still need confirmation on the watch, and the AXP2101 power chip is not implemented yet.
+Step-by-step guides for the LilyGo T-Watch S3 and generic ESP32-S3 boards are being finalized. They are <b>port in progress: board profile skeleton, hardware layer wanted</b>: pins were written from LilyGo's public documentation and still need confirmation on the watch, and the AXP2101 power chip is not implemented yet.
 Please <a href="https://github.com/keycoreossmartwatch/keycore-os/issues">report what you see</a>.</p>
 <h2>Good to know</h2>
 <ul><li>Without a battery-backed RTC the watch asks for the time after a total power loss.</li>
