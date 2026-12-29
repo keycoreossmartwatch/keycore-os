@@ -35,6 +35,7 @@
 ## Links
 - [Website](https://keycoreossmartwatch.github.io/keycore-os/)
 - [Browser installer](https://keycoreossmartwatch.github.io/keycore-os/install.html)
+- [FAQ](https://keycoreossmartwatch.github.io/keycore-os/faq.html)
 - [Source code](https://github.com/keycoreossmartwatch/keycore-os)
 - [Hardware compatibility](https://github.com/keycoreossmartwatch/keycore-os/blob/main/COMPATIBILITY.md)
 - [Porting guide](https://github.com/keycoreossmartwatch/keycore-os/blob/main/docs/PORTING.md)

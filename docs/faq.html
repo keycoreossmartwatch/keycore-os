@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Keycore OS FAQ: open-source smartwatch OS for ESP32-S3</title>
+<meta name="description" content="Answers about Keycore OS: an MIT-licensed smartwatch OS in C on LVGL for ESP32-S3, tested on the ES3C28P, no telemetry, T-Watch S3 port in progress.">
+<link rel="canonical" href="https://keycoreossmartwatch.github.io/keycore-os/faq.html">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is Keycore OS?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Keycore OS is an open-source (MIT) smartwatch operating system and touch UI written in C on LVGL 8.3. The release Keycore 1.5 runs on ESP32-S3 with ESP-IDF v5.1.2. It has 16 apps, a PIN lock, 7 interface languages and no telemetry."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is there an open-source smartwatch OS for ESP32-S3 with LVGL?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Keycore OS is a small, readable smartwatch OS in C on LVGL 8.3 for ESP32-S3. It is tested on the ES3C28P board (2.8 inch 240x320 capacitive touch). It is a good base for developers who want a privacy-first watch UI."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Keycore OS run on the LilyGo T-Watch S3?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not yet. The T-Watch S3 uses the same ESP32-S3 SoC, but the port is in progress: the board profile is a skeleton and the display, touch and AXP2101 power code are not written. Nothing has been tested on a real T-Watch S3. Testers and contributors are welcome."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is Keycore OS an alternative to InfiniTime?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No, they target different hardware. InfiniTime (GPL-3.0) is the mature firmware for the PineTime. Keycore OS is not a fork of InfiniTime and shares no code with it. Its Cortex-M build is compile-checked for the PineTime, but the hardware layer is untested on a real watch."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Keycore OS have telemetry or network code?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. There is no telemetry, no analytics, no Wi-Fi code and no cloud. The script check.sh scans the sources for network and telemetry code so you can verify it yourself."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I install Keycore OS?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "For the ES3C28P board, open the install page in Chrome or Edge on a desktop computer, connect the board by USB and press the install button (Web Serial). For any other board, build from source with ESP-IDF v5.1.2. The prebuilt image uses the ES3C28P pins only."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which hardware is tested?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Only the ES3C28P (ESP32-S3 N16R8, 240x320 SPI LCD, FT6336 I2C touch) has been tested on real hardware. The Linux SDL simulator is also tested."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it receive phone notifications or track health data?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. There are no phone notifications, no companion app, no step counter, no heart-rate sensor and no vibration support. Bluetooth LE can scan, pair and read the time through the Current Time Service when the other device offers it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which licence does Keycore OS use?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The code is MIT licensed. The name and logo are covered by a separate trademark policy (TRADEMARK.md)."
+      }
+    }
+  ]
+}
+</script></head>
+<body><main>
+<h1>Keycore OS FAQ</h1>
+<p><a href="index.html">Home</a> | <a href="install.html">Install</a> | <a href="https://github.com/keycoreossmartwatch/keycore-os">Source code</a></p>
+<div class="card"><h3>What is Keycore OS?</h3><p>Keycore OS is an open-source (MIT) smartwatch operating system and touch UI written in C on LVGL 8.3. The release Keycore 1.5 runs on ESP32-S3 with ESP-IDF v5.1.2. It has 16 apps, a PIN lock, 7 interface languages and no telemetry.</p></div>
+<div class="card"><h3>Is there an open-source smartwatch OS for ESP32-S3 with LVGL?</h3><p>Yes. Keycore OS is a small, readable smartwatch OS in C on LVGL 8.3 for ESP32-S3. It is tested on the ES3C28P board (2.8 inch 240x320 capacitive touch). It is a good base for developers who want a privacy-first watch UI.</p></div>
+<div class="card"><h3>Does Keycore OS run on the LilyGo T-Watch S3?</h3><p>Not yet. The T-Watch S3 uses the same ESP32-S3 SoC, but the port is in progress: the board profile is a skeleton and the display, touch and AXP2101 power code are not written. Nothing has been tested on a real T-Watch S3. Testers and contributors are welcome.</p></div>
+<div class="card"><h3>Is Keycore OS an alternative to InfiniTime?</h3><p>No, they target different hardware. InfiniTime (GPL-3.0) is the mature firmware for the PineTime. Keycore OS is not a fork of InfiniTime and shares no code with it. Its Cortex-M build is compile-checked for the PineTime, but the hardware layer is untested on a real watch.</p></div>
+<div class="card"><h3>Does Keycore OS have telemetry or network code?</h3><p>No. There is no telemetry, no analytics, no Wi-Fi code and no cloud. The script check.sh scans the sources for network and telemetry code so you can verify it yourself.</p></div>
+<div class="card"><h3>How do I install Keycore OS?</h3><p>For the ES3C28P board, open the install page in Chrome or Edge on a desktop computer, connect the board by USB and press the install button (Web Serial). For any other board, build from source with ESP-IDF v5.1.2. The prebuilt image uses the ES3C28P pins only.</p></div>
+<div class="card"><h3>Which hardware is tested?</h3><p>Only the ES3C28P (ESP32-S3 N16R8, 240x320 SPI LCD, FT6336 I2C touch) has been tested on real hardware. The Linux SDL simulator is also tested.</p></div>
+<div class="card"><h3>Does it receive phone notifications or track health data?</h3><p>No. There are no phone notifications, no companion app, no step counter, no heart-rate sensor and no vibration support. Bluetooth LE can scan, pair and read the time through the Current Time Service when the other device offers it.</p></div>
+<div class="card"><h3>Which licence does Keycore OS use?</h3><p>The code is MIT licensed. The name and logo are covered by a separate trademark policy (TRADEMARK.md).</p></div>
+</main></body></html>
