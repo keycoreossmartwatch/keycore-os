@@ -1,12 +1,12 @@
 # Keycore OS
 
-> Keycore OS (release "Keycore 1.5") is an open-source (MIT) smartwatch operating system and touch UI written in C on LVGL 8.3. It runs on ESP32-S3 with ESP-IDF v5.1.2 and is tested on the ES3C28P board (2.8" 240x320 capacitive touch). It has no telemetry, no Wi-Fi code and no cloud. It includes 16 apps (clock, stopwatch, torch, notes, calendar, Bluetooth, themes, settings, 9 games and a calculator), PIN lock and 7 interface languages. A Linux SDL simulator is included.
+> Keycore OS (release "Keycore 1.5") is an open-source (MIT) smartwatch operating system and touch UI written in C on LVGL 8.3. It runs on ESP32-S3 with ESP-IDF v5.1.2 and is tested on the ES3C28P board (2.8" 240x320 capacitive touch). It has no telemetry, no Wi-Fi code and no cloud. It includes 16 apps (clock, stopwatch, torch, notes, calendar, Bluetooth, themes, settings, 7 games and a calculator), PIN lock and 7 interface languages. A Linux SDL simulator is included.
 
 ## Verified facts
 - Language: C. UI library: LVGL 8.3. Licence: MIT.
 - Target: ESP32-S3 (240 MHz), 16 MB flash, 8 MB octal PSRAM. Firmware image about 1.1 MB, about 262 KB internal RAM free after boot.
 - Tested hardware: ES3C28P (ESP32-S3 N16R8, 240x320 SPI LCD, FT6336 I2C touch). Nothing else has been tested on real hardware.
-- Apps: Clock, Stopwatch, Torch, Notes, Calendar, Bluetooth, Themes, Settings, KeyRUN, 5098, Blocks, Pong, Calc, Eco, Ricochet, Tremor, Quad.
+- Apps: Clock, Stopwatch, Torch, Notes, Calendar, Bluetooth, Themes, Settings, KeyRUN, 5098, Blocks, Calc, Eco, Ricochet, Tremor, Quad.
 - Bluetooth LE (NimBLE): scan, pair, bond and connect to other devices; reads time through the Current Time Service when the peer offers it. Shows device names, never MAC addresses.
 - Time: set manually, with fine drift trim (+-0.5 to +-20 s/day). Optional external RTC (PCF8563 or DS3231) on the touch I2C bus is implemented.
 - Privacy: no telemetry, no analytics, no network stack. A script (check.sh) scans the sources for network or telemetry code.

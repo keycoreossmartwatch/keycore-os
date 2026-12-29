@@ -11,7 +11,7 @@
   "applicationCategory": "Embedded smartwatch operating system",
   "operatingSystem": "ESP32-S3 (ESP-IDF 5.1), Linux SDL simulator",
   "softwareVersion": "1.5",
-  "description": "Open-source smartwatch operating system and touch UI in C on LVGL 8.3 for ESP32-S3. Tested on the ES3C28P board. No telemetry. 16 apps including 9 games. T-Watch S3 and PineTime ports are in progress.",
+  "description": "Open-source smartwatch operating system and touch UI in C on LVGL 8.3 for ESP32-S3. Tested on the ES3C28P board. No telemetry. 16 apps including 7 games. T-Watch S3 and PineTime ports are in progress.",
   "url": "https://keycoreossmartwatch.github.io/keycore-os/",
   "downloadUrl": "https://keycoreossmartwatch.github.io/keycore-os/install.html",
   "license": "https://opensource.org/licenses/MIT",
@@ -55,7 +55,7 @@
 <table><tr><th>Device</th><th>Status</th></tr>
 <tr><td>ES3C28P 2.8" 240x320 (ESP32-S3 N16R8)</td><td>Tested on real hardware, browser installer available</td></tr>
 <tr><td>LilyGo T-Watch S3 (ESP32-S3)</td><td>Same SoC as the tested board. Profile included, port in progress: board profile skeleton, hardware layer wanted</td></tr>
-<tr><td>Generic ESP32-S3 + 2.8" SPI panel + FT6336</td><td>Profile included, ready for testers</td></tr>
+<tr><td>Generic ESP32-S3 + 2.8" SPI panel + FT6336</td><td>Untested. Edit the pins in esp32s3/boards/es3c28p.h and rebuild</td></tr>
 <tr><td>PineTime (nRF52832)</td><td>Simulator and ARM compile check. A hardware layer is wanted</td></tr></table>
 <p class="note">Tried it on another board? Good or bad, please <a href="https://github.com/keycoreossmartwatch/keycore-os/issues">tell us</a>. Reports make the port better.</p>
 <footer>Keycore OS is MIT licensed. LilyGo, T-Watch, PineTime and Pine64 are trademarks of their owners and are named only to describe hardware; this project is not affiliated with them. The name and logo "Keycore" are covered by the <a href="https://github.com/keycoreossmartwatch/keycore-os/blob/main/TRADEMARK.md">trademark policy</a>. This site is static: no cookies, no analytics.</footer>

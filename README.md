@@ -14,8 +14,8 @@ A small, fast, private smartwatch OS written in C on LVGL 8.3. MIT licensed.
 | Target / Board | Architecture | Status | Details |
 | :--- | :--- | :--- | :--- |
 | **ES3C28P** (2.8" 240x320, ESP32-S3 N16R8) | Xtensa LX7 | **Compatible (Tested)** | Tested on real hardware: display, touch, Bluetooth LE scan, clock, storage, and all apps. |
-| **LilyGo T-Watch S3** (ESP32-S3) | Xtensa LX7 | **Compatible (Beta)** | Compatible and in active development. Shares the same ESP32-S3 SoC and includes the `esp32s3/boards/t_watch_s3.h` profile. Not yet verified on physical watch hardware; pin mapping still needs checking against LilyGo's `utilities.h`, and AXP2101 PMU support is pending. |
-| **Generic ESP32-S3** (2.8" ILI9341 SPI + FT6336) | Xtensa LX7 | **Compatible** | Includes the `generic_2_8.h` board profile (hardware feedback welcome). |
+| **LilyGo T-Watch S3** (ESP32-S3) | Xtensa LX7 | **Port in progress** | Same SoC as the tested board. `t_watch_s3.h` is a skeleton (name, size, backlight pin). Display, touch and AXP2101 power code are not written. Untested. Contributors and testers welcome. |
+| **Generic ESP32-S3** (2.8" SPI + FT6336) | Xtensa LX7 | **Build from source, untested** | Edit the pins in `esp32s3/boards/es3c28p.h` and rebuild. Hardware feedback welcome. |
 | **PineTime** (nRF52832) | ARM Cortex-M4F | **In development** | Compiles for Cortex-M4F (351 KB flash, 59 KB static RAM, LVGL pool 39 KB) and runs on the SDL simulator. Hardware drivers (display, touch, BLE) are still needed; PRs welcome. `src/main_pinetime.c` is an old unused stub excluded from the build. |
 
 
@@ -32,7 +32,7 @@ A small, fast, private smartwatch OS written in C on LVGL 8.3. MIT licensed.
 |---|---|
 | ES3C28P 2.8" 240x320, ESP32-S3 N16R8 | Tested on real hardware |
 | LilyGo T-Watch S3 (ESP32-S3) | Same SoC as the tested board. Profile included, **port in progress: board profile skeleton, hardware layer wanted** |
-| Generic ESP32-S3 + 2.8" SPI panel + FT6336 touch | Profile included, ready for testers |
+| Generic ESP32-S3 + 2.8" SPI panel + FT6336 touch | Untested. Edit the pins in `esp32s3/boards/es3c28p.h` and rebuild |
 | ESP32-S3 (Xtensa LX7, 240 MHz) | Tested |
 | PineTime (nRF52832, Cortex-M4F) | Simulator and ARM compile check (351 KB flash, 59 KB RAM). Hardware layer wanted |
 | Linux desktop (SDL2 simulator) | Tested |
