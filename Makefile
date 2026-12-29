@@ -1,11 +1,11 @@
 .RECIPEPREFIX = >
-LVMEM ?= 39
+LVMEM ?= 36
 CFLAGS = -O1 -g -DLV_CONF_INCLUDE_SIMPLE -I. -Ilvgl $(shell sdl2-config --cflags)
 LVSRC = $(shell find lvgl/src -name '*.c')
 SRC = $(LVSRC) $(filter-out src/main_pinetime.c,$(wildcard src/*.c))
 OBJ = $(SRC:.c=.o)
-ARMF = -mcpu=cortex-m4 -mthumb -mfloat-abi=hard -mfpu=fpv4-sp-d16 -Os -fno-unwind-tables -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -w -DLV_CONF_PATH=lv_conf_arm.h -I. -Ilvgl
-ASRC = $(filter-out src/hal_sdl.c,$(SRC)) pinetime/stub.c pinetime/startup.c
+ARMF = -mcpu=cortex-m4 -mthumb -mfloat-abi=hard -mfpu=fpv4-sp-d16 -Os -flto -fno-unwind-tables -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -w -DLV_CONF_PATH=lv_conf_arm.h -I. -Ilvgl
+ASRC = $(filter-out src/hal_sdl.c,$(SRC)) pinetime/stub.c pinetime/hal_pinetime.c pinetime/startup.c
 ARML = -nostartfiles -specs=nano.specs -specs=nosys.specs -Wl,--gc-sections
 kos: $(OBJ)
 > $(CC) -o $@ $(OBJ) $(shell sdl2-config --libs) -lm

@@ -13,8 +13,8 @@ set -- $(od -An -tx4 -N8 -v keycore.bin); H1=$1; H2=$2; SP=$((0x$H1)); RV=$((0x$
 [ "$SP" -eq $((0x20010000)) ] && ok "vectores: pila inicial en el tope de la RAM (0x$H1)" || bad "pila inicial invalida: 0x$H1"
 [ $((RV % 2)) -eq 1 ] && [ "$RV" -lt $((0x80000)) ] && ok "vectores: Reset_Handler en flash, modo Thumb (0x$H2)" || bad "Reset_Handler invalido: 0x$H2"
 set -- $(arm-none-eabi-size pinetime.elf | awk 'NR==2{print $1+$2, $2+$3}'); FL=$1; RM=$2
-[ "$FL" -le 475136 ] && ok "flash: $((FL/1024)) KB, caben en los 464 KB de la ranura de aplicacion" || bad "flash: $((FL/1024)) KB supera los 464 KB"
-[ "$RM" -le 61440 ] && ok "RAM estatica: $((RM/1024)) KB, deja 4 KB o mas para la pila" || bad "RAM estatica: $((RM/1024)) KB"
+[ "$FL" -le 359424 ] && ok "flash: $((FL/1024)) KB, caben en los 351 KB de la ranura de aplicacion" || bad "flash: $((FL/1024)) KB supera los 351 KB"
+[ "$RM" -le 60416 ] && ok "RAM estatica: $((RM/1024)) KB, deja 4 KB o mas para la pila" || bad "RAM estatica: $((RM/1024)) KB"
 if [ -f pinetime/hal_pinetime.c ]; then ok "capa de hardware del PineTime presente"
 else warn "FALTA pinetime/hal_pinetime.c: pantalla, tactil, boton, cargador, bateria, hora, guardado y BLE NO estan implementados (solo hay un stub)"; HW=1; fi
 warn "linked at 0x8100 for MCUboot slot 0, no imgtool header added: sign it before flashing. A hardware layer is still needed"

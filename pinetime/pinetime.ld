@@ -4,7 +4,7 @@
 ENTRY(Reset_Handler)
 MEMORY
 {
-  FLASH (rx) : ORIGIN = 0x00008100, LENGTH = 0x73F00
+  FLASH (rx) : ORIGIN = 0x00008200, LENGTH = 0x73E00
   RAM (rwx)  : ORIGIN = 0x20000000, LENGTH = 64K
 }
 __flash_origin = ORIGIN(FLASH);
