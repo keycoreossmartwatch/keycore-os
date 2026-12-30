@@ -23,6 +23,8 @@ A small, fast, private smartwatch OS written in C on LVGL 8.3. MIT licensed.
 
 > **Keycore 1.5 is out** (ESP32-S3 build). Release notes: [CHANGELOG.md](CHANGELOG.md)
 
+> **T-Watch S3 owners:** a small bring-up tool is available (untested). Flash it and paste 15 serial lines in an issue: [docs/TWATCH-BRINGUP.md](docs/TWATCH-BRINGUP.md)
+
 ### [▶ Device list: boards, watches, processors and minimum specs (COMPATIBILITY.md)](COMPATIBILITY.md)
 
 <details>
