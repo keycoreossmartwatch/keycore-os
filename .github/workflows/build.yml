@@ -7,6 +7,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Get LVGL 8.3.11 (not stored in this repo)
+        run: git clone --depth 1 --branch v8.3.11 https://github.com/lvgl/lvgl.git lvgl
       - name: Build Keycore 1.5 (ES3C28P)
         uses: espressif/esp-idf-ci-action@v1
         with:

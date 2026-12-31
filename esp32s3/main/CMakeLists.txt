@@ -1,3 +1,8 @@
+# build_epoch.h lo crea flash.sh; si falta (clon limpio, CI) se crea aqui
+if(NOT EXISTS "${CMAKE_CURRENT_LIST_DIR}/build_epoch.h")
+    string(TIMESTAMP KOS_EPOCH_NOW "%s" UTC)
+    file(WRITE "${CMAKE_CURRENT_LIST_DIR}/build_epoch.h" "#define KOS_BUILD_EPOCH ${KOS_EPOCH_NOW}L\n")
+endif()
 set(KOS_ROOT ${CMAKE_CURRENT_LIST_DIR}/../..)
 
 file(GLOB_RECURSE LVGL_SRCS ${KOS_ROOT}/lvgl/src/*.c)
