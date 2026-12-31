@@ -1,5 +1,9 @@
 # Keycore OS
 
+[![build](https://github.com/keycoreossmartwatch/keycore-os/actions/workflows/build.yml/badge.svg)](https://github.com/keycoreossmartwatch/keycore-os/actions) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
+**Website and browser installer: https://keycoreossmartwatch.github.io/keycore-os/**
+
 A small, fast, private smartwatch OS written in C on LVGL 8.3. MIT licensed.
 
 - **Keycore 1.5**: the ESP32-S3 build (`esp32s3/`), new in this release.

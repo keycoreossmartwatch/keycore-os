@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use Keycore OS, please cite it like this."
+title: "Keycore OS"
+type: software
+license: MIT
+repository-code: "https://github.com/keycoreossmartwatch/keycore-os"
+url: "https://keycoreossmartwatch.github.io/keycore-os/"
+abstract: "Open-source (MIT) smartwatch OS and touch UI in C on LVGL 8.3 for ESP32-S3. No telemetry."
+authors:
+  - name: "Keycore OS contributors"
