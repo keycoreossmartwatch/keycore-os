@@ -169,10 +169,10 @@ static void flush(lv_disp_drv_t *d, const lv_area_t *a, lv_color_t *c) {
 static void rd_cb(lv_indev_drv_t *d, lv_indev_data_t *x) { (void)d; x->point.x = mx; x->point.y = my;
   x->state = (mdown && ui_touch()) ? LV_INDEV_STATE_PRESSED : LV_INDEV_STATE_RELEASED; }
 
-void ui_face(void), ui_clock(void), ui_stop(void), ui_torch(void), ui_notes(void), ui_cal(void), ui_bt(void), ui_themes(void), ui_settings(void), ui_about(void), ui_keyrun(void), ui_5098(void), ui_blocks(void);
+void ui_face(void), ui_clock(void), ui_stop(void), ui_torch(void), ui_notes(void), ui_cal(void), ui_bt(void), ui_themes(void), ui_settings(void), ui_about(void), ui_keyrun(void), ui_5098(void), ui_blocks(void), ui_calc(void), ui_eco(void), ui_ricochet(void), ui_tremor(void), ui_quad(void);
 static uint32_t lvused(void) { lv_mem_monitor_t m; lv_mem_monitor(&m); return m.total_size - m.free_size; }
 static uint32_t memtest(void) {
-  static const struct { const char *n; void (*f)(void); } L[] = {{"Inicio",ui_face},{"Reloj",ui_clock},{"Cronometro",ui_stop},{"Linterna",ui_torch},{"Notas",ui_notes},{"Calendario",ui_cal},{"Bluetooth",ui_bt},{"Temas",ui_themes},{"Ajustes",ui_settings},{"Acerca de",ui_about},{"KeyRUN",ui_keyrun},{"5098",ui_5098},{"Blocks",ui_blocks}};
+  static const struct { const char *n; void (*f)(void); } L[] = {{"Inicio",ui_face},{"Reloj",ui_clock},{"Cronometro",ui_stop},{"Linterna",ui_torch},{"Notas",ui_notes},{"Calendario",ui_cal},{"Bluetooth",ui_bt},{"Temas",ui_themes},{"Ajustes",ui_settings},{"Acerca de",ui_about},{"KeyRUN",ui_keyrun},{"5098",ui_5098},{"Blocks",ui_blocks},{"Calc",ui_calc},{"Eco",ui_eco},{"Ricochet",ui_ricochet},{"Tremor",ui_tremor},{"Quad",ui_quad}};
   uint32_t worst = 0; const char *wn = "";
   printf("== Memoria de LVGL por pantalla ==\n%-12s %10s %10s\n", "pantalla", "transicion", "estable");
   for (unsigned i = 0; i < sizeof L / sizeof *L; i++) { L[i].f(); uint32_t tr = lvused();
