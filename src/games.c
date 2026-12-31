@@ -103,9 +103,9 @@ static void gx_menu(const char *name, lv_event_cb_t art, int best, lv_event_cb_t
 
 /* ---------- Eco (memoria) ---------- */
 static const uint32_t ECO_C[4] = {0x4CAF50, 0xF44336, 0xFFC107, 0x2979FF};
-static int eco_seq[64], eco_n, eco_pos, eco_ph, eco_lit, eco_t, eco_hold, eco_best; static lv_obj_t *eco_bd;
+static int eco_seq[64], eco_n, eco_pos, eco_ph, eco_lit, eco_t, eco_hold; static lv_obj_t *eco_bd;
 static void eco_start(void);
-static void eco_head(void) { setf(l1, "Eco  %d   %s %d", eco_n - 1, T(S_BEST), eco_best); }
+static void eco_head(void) { setf(l1, "Eco  %d   %s %d", eco_n - 1, T(S_BEST), sv.eco_best); }
 static void eco_art(lv_event_t *e) { lv_draw_ctx_t *c = lv_event_get_draw_ctx(e); lv_area_t a; lv_obj_get_coords(lv_event_get_target(e), &a);
   for (int i = 0; i < 4; i++) kos_rect(c, &a, 2 + (i % 2) * 48, 2 + (i / 2) * 48, 44, 44, lv_color_hex(ECO_C[i]), 8); }
 static void eco_draw(lv_event_t *e) { lv_draw_ctx_t *c = lv_event_get_draw_ctx(e); lv_area_t a; lv_obj_get_coords(lv_event_get_target(e), &a);
@@ -124,7 +124,7 @@ static void eco_press(lv_event_t *e) { int x, y; if (!gx_pt(lv_event_get_target(
   if (eco_ph == 2) { if (gx_late()) eco_start(); return; }
   if (eco_ph != 1) return;
   int q = (y >= 100) * 2 + (x >= 100); eco_lit = q; eco_hold = 2;
-  if (q != eco_seq[eco_pos]) { eco_ph = 2; gx_ovt = lv_tick_get(); if (eco_n - 1 > eco_best) eco_best = eco_n - 1; setf(l1, "Eco  %d - %s", eco_n - 1, T(S_GAMEEND)); }
+  if (q != eco_seq[eco_pos]) { eco_ph = 2; gx_ovt = lv_tick_get(); if (eco_n - 1 > sv.eco_best) { sv.eco_best = eco_n - 1; save(); } setf(l1, "Eco  %d - %s", eco_n - 1, T(S_GAMEEND)); }
   else if (++eco_pos >= eco_n) { if (eco_n < 64) eco_seq[eco_n++] = lv_rand(0, 3); eco_ph = 0; eco_t = -4; eco_hold = 0; eco_head(); }
   lv_obj_invalidate(eco_bd); }
 static void eco_start(void) {
@@ -132,14 +132,14 @@ static void eco_start(void) {
   eco_n = 1; eco_seq[0] = lv_rand(0, 3); eco_ph = 0; eco_t = -4; eco_lit = -1; eco_hold = 0; eco_pos = 0; eco_head();
   tick = lv_timer_create(eco_tick, 200, NULL); }
 static void eco_play(lv_event_t *e) { (void)e; eco_start(); }
-void ui_eco(void) { gx_menu("Eco", eco_art, eco_best, eco_play); }
+void ui_eco(void) { gx_menu("Eco", eco_art, sv.eco_best, eco_play); }
 
 /* ---------- Ricochet (ladrillos) ---------- */
 #define RIC_W 216
 #define RIC_H 196
 #define RIC_PW 44
 #define RIC_PY 182
-static uint8_t ric_b[7][8]; static int ric_px, ric_bx, ric_by, ric_vx, ric_vy, ric_go, ric_lv, ric_lives, ric_sc, ric_left, ric_ov, ric_best, ric_tx, ric_tpx; static lv_obj_t *ric_bd;
+static uint8_t ric_b[7][8]; static int ric_px, ric_bx, ric_by, ric_vx, ric_vy, ric_go, ric_lv, ric_lives, ric_sc, ric_left, ric_ov, ric_tx, ric_tpx; static lv_obj_t *ric_bd;
 static void ric_start(void);
 static void ric_head(void) { setf(l1, "Ricochet  %d", ric_sc); }
 static void ric_inv(int x1, int y1, int x2, int y2) { lv_area_t b, a; lv_obj_get_coords(ric_bd, &b);
@@ -181,7 +181,7 @@ static void ric_tick(lv_timer_t *t) { (void)t; if (ric_ov) return;
     if (!vx) vx = lv_rand(0, 1) ? 4 : -4;
     ric_vx = vx; ric_vy = -(spd - (vx < 0 ? -vx : vx) / 2); ny = (RIC_PY - 8) * 16; Y = RIC_PY - 8; }
   if (Y >= RIC_H) { ric_lives--; ric_go = 0; ric_inv(0, 0, RIC_W - 1, RIC_H - 1);
-    if (ric_lives <= 0) { ric_ov = 1; gx_ovt = lv_tick_get(); if (ric_sc > ric_best) ric_best = ric_sc; setf(l1, "Ricochet  %d - %s", ric_sc, T(S_GAMEEND)); }
+    if (ric_lives <= 0) { ric_ov = 1; gx_ovt = lv_tick_get(); if (ric_sc > sv.ric_best) { sv.ric_best = ric_sc; save(); } setf(l1, "Ricochet  %d - %s", ric_sc, T(S_GAMEEND)); }
     return; }
   ric_bx = nx; ric_by = ny;
   ric_inv((ox < X ? ox : X) - 1, (oy < Y ? oy : Y) - 1, (ox > X ? ox : X) + 9, (oy > Y ? oy : Y) + 9); }
@@ -197,13 +197,13 @@ static void ric_start(void) {
   ric_lv = 1; ric_lives = 3; ric_sc = 0; ric_ov = 0; ric_px = (RIC_W - RIC_PW) / 2; ric_level(); ric_head();
   tick = lv_timer_create(ric_tick, 30, NULL); }
 static void ric_play(lv_event_t *e) { (void)e; ric_start(); }
-void ui_ricochet(void) { gx_menu("Ricochet", ric_art_draw, ric_best, ric_play); }
+void ui_ricochet(void) { gx_menu("Ricochet", ric_art_draw, sv.ric_best, ric_play); }
 
 /* ---------- Tremor (buscaminas) ---------- */
 #define TRM_N 8
 #define TRM_MINES 10
 static const uint32_t TRM_C[8] = {0x4FC3F7, 0x66BB6A, 0xEF5350, 0xAB47BC, 0xFFA726, 0x26C6DA, 0xEEEEEE, 0x9E9E9E};
-static uint8_t trm_m[64], trm_s[64], trm_n[64]; static int trm_ov, trm_started, trm_flags, trm_rev, trm_secs, trm_hit, trm_best; static lv_obj_t *trm_bd;
+static uint8_t trm_m[64], trm_s[64], trm_n[64]; static int trm_ov, trm_started, trm_flags, trm_rev, trm_secs, trm_hit; static lv_obj_t *trm_bd;
 static void trm_start(void);
 static void trm_head(void) { setf(l1, "Tremor   *%d   %ds", TRM_MINES - trm_flags, trm_secs); }
 static int trm_nb(int i, int k) { int dx = k % 3 - 1, dy = k / 3 - 1, x = i % TRM_N + dx, y = i / TRM_N + dy;
@@ -218,7 +218,7 @@ static void trm_open(int i) { int st[64], sp = 0; trm_s[i] = 1; trm_rev++; st[sp
 static void trm_lose(int hit) { trm_ov = 1; trm_hit = hit; for (int i = 0; i < 64; i++) if (trm_m[i] && trm_s[i] != 2) trm_s[i] = 1;
   gx_ovt = lv_tick_get(); setf(l1, "Tremor - %s", T(S_GAMEEND)); }
 static void trm_win(void) { trm_ov = 2; for (int i = 0; i < 64; i++) if (trm_m[i]) trm_s[i] = 2; trm_flags = TRM_MINES;
-  if (!trm_best || trm_secs < trm_best) trm_best = trm_secs; gx_ovt = lv_tick_get(); setf(l1, "Tremor  %ds  %s %d", trm_secs, T(S_BEST), trm_best); }
+  if (!sv.trm_best || trm_secs < sv.trm_best) { sv.trm_best = trm_secs; save(); } gx_ovt = lv_tick_get(); setf(l1, "Tremor  %ds  %s %d", trm_secs, T(S_BEST), sv.trm_best); }
 static void trm_try(int j) { if (trm_s[j]) return; if (trm_m[j]) { trm_lose(j); return; } trm_open(j); }
 static void trm_art(lv_event_t *e) { lv_draw_ctx_t *c = lv_event_get_draw_ctx(e); lv_area_t a; lv_obj_get_coords(lv_event_get_target(e), &a);
   for (int i = 0; i < 9; i++) { int x = 3 + (i % 3) * 31, y = 3 + (i / 3) * 31;
@@ -253,7 +253,7 @@ static void trm_start(void) {
   memset(trm_m, 0, sizeof trm_m); memset(trm_s, 0, sizeof trm_s); memset(trm_n, 0, sizeof trm_n);
   trm_ov = 0; trm_started = 0; trm_flags = 0; trm_rev = 0; trm_secs = 0; trm_hit = -1; trm_head(); tick = lv_timer_create(trm_tick, 1000, NULL); }
 static void trm_play(lv_event_t *e) { (void)e; trm_start(); }
-void ui_tremor(void) { gx_menu("Tremor", trm_art, trm_best, trm_play); }
+void ui_tremor(void) { gx_menu("Tremor", trm_art, sv.trm_best, trm_play); }
 
 /* ---------- Quad (cuatro en linea contra la placa) ---------- */
 #define QD_Y 0xFFC107
@@ -261,7 +261,7 @@ void ui_tremor(void) { gx_menu("Tremor", trm_art, trm_best, trm_play); }
 #define QD_O 26
 static const int8_t QD[4][2] = {{0, 1}, {1, 0}, {1, 1}, {1, -1}};
 static const int8_t QD_ORD[7] = {3, 2, 4, 1, 5, 0, 6};
-static int qd_g[6][7], qd_turn, qd_ov, qd_an, qd_ac, qd_ar, qd_aw, qd_ay, qd_av, qd_think, qd_w1, qd_w2, qd_rounds, qd_best, qd_wl[4][2]; static lv_obj_t *qd_bd;
+static int qd_g[6][7], qd_turn, qd_ov, qd_an, qd_ac, qd_ar, qd_aw, qd_ay, qd_av, qd_think, qd_w1, qd_w2, qd_rounds, qd_wl[4][2]; static lv_obj_t *qd_bd;
 static int qd_row(int c) { for (int r = 5; r >= 0; r--) if (!qd_g[r][c]) return r; return -1; }
 static int qd_win(int p) { for (int r = 0; r < 6; r++) for (int c = 0; c < 7; c++) { if (qd_g[r][c] != p) continue;
     for (int d = 0; d < 4; d++) { int k; for (k = 1; k < 4; k++) { int rr = r + QD[d][0] * k, cc = c + QD[d][1] * k; if (rr < 0 || rr > 5 || cc < 0 || cc > 6 || qd_g[rr][cc] != p) break; }
@@ -290,7 +290,7 @@ static void qd_head(void) { if (qd_ov) setf(l1, "Quad  %d - %d  %s", qd_w1, qd_w
 static void qd_inv_col(void) { lv_area_t b, a; lv_obj_get_coords(qd_bd, &b); a.x1 = b.x1 + qd_ac * 30; a.x2 = a.x1 + 31; a.y1 = b.y1; a.y2 = b.y1 + 207; lv_obj_invalidate_area(qd_bd, &a); }
 static int qd_drop(int c, int w) { int r = qd_row(c); if (r < 0) return 0; qd_ac = c; qd_ar = r; qd_aw = w; qd_ay = 0; qd_av = 4; qd_an = 1; qd_inv_col(); lv_obj_invalidate(qd_bd); return 1; }
 static void qd_land(void) { qd_g[qd_ar][qd_ac] = qd_aw; qd_an = 0;
-  if (qd_win(qd_aw)) { qd_ov = qd_aw; if (qd_aw == 1) { qd_w1++; if (qd_w1 > qd_best) qd_best = qd_w1; } else qd_w2++; }
+  if (qd_win(qd_aw)) { qd_ov = qd_aw; if (qd_aw == 1) { qd_w1++; if (qd_w1 > sv.qd_best) { sv.qd_best = qd_w1; save(); } } else qd_w2++; }
   else { int f = 1; for (int c = 0; c < 7; c++) if (!qd_g[0][c]) f = 0; if (f) qd_ov = 3; }
   if (qd_ov) gx_ovt = lv_tick_get(); else { qd_turn = 3 - qd_aw; qd_think = 3; }
   qd_head(); lv_obj_invalidate(qd_bd); }
@@ -320,4 +320,4 @@ static void qd_art_draw(lv_event_t *e) { lv_draw_ctx_t *c = lv_event_get_draw_ct
   for (int r = 0; r < 3; r++) for (int k = 0; k < 3; k++) { int p = P3[r][k], x = 10 + k * 27, y = 10 + r * 27;
     kos_rect(c, &a, x, y, 22, 22, p == 0 ? BG : lv_color_hex(p == 1 ? QD_Y : QD_R), LV_RADIUS_CIRCLE); } }
 static void qd_play(lv_event_t *e) { (void)e; qd_w1 = 0; qd_w2 = 0; qd_start(); }
-void ui_quad(void) { gx_menu("Quad", qd_art_draw, qd_best, qd_play); }
+void ui_quad(void) { gx_menu("Quad", qd_art_draw, sv.qd_best, qd_play); }

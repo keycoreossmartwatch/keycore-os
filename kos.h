@@ -6,7 +6,7 @@
 LV_FONT_DECLARE(kf12) LV_FONT_DECLARE(kf14) LV_FONT_DECLARE(kf16) LV_FONT_DECLARE(kf28) LV_FONT_DECLARE(kf48)
 LV_FONT_DECLARE(kic32) LV_FONT_DECLARE(kic20)
 typedef struct { int16_t y; int8_t m, d, t; char n[20]; } Ev;
-typedef struct { char note[256]; int al_h, al_m, al_on, bri, lang, tz, th, wp, pin, pin_on, done, ist, best, ble, nev, launcher, touch; char bt_addr[18], bt_name[32]; int bt_maxm; Ev ev[16]; } Save;
+typedef struct { char note[256]; int al_h, al_m, al_on, bri, lang, tz, th, wp, pin, pin_on, done, ist, best, ble, nev, launcher, touch; char bt_addr[18], bt_name[32]; int bt_maxm; Ev ev[16]; int eco_best, ric_best, trm_best, qd_best; } Save;
 typedef struct { const char *n, *tz; } Zone;
 extern Save sv; extern const uint32_t THEMES[8], WPC[6][2]; extern const Zone ZN[]; extern const int NZ;
 extern lv_obj_t *page, *g_ta, *l1; extern lv_timer_t *tick; extern void (*gdir)(int); extern int al_fired, in_pong, busy;

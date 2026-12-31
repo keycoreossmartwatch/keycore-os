@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <stddef.h>
 #include <stdarg.h>
 #include "kos.h"
 
@@ -239,7 +240,7 @@ void ui_coldtime(void);
 int hal_cold_boot(void);
 __attribute__((weak)) int hal_cold_boot(void) { return 0; }
 void ui_init(void) {
-  kos_defaults(); if (hal_load(&sv, sizeof sv) != (int)sizeof sv) kos_defaults();
+  kos_defaults(); { int n = hal_load(&sv, sizeof sv); if (n != (int)sizeof sv && n != (int)offsetof(Save, eco_best)) kos_defaults(); }
   sv.note[sizeof sv.note - 1] = 0; if (sv.lang < 0 || sv.lang > 6) sv.lang = 0; if (sv.tz < 0 || sv.tz >= NZ) sv.tz = 0;
   if (sv.th < 0 || sv.th > 7) sv.th = 0; if (sv.wp < 0 || sv.wp > 5) sv.wp = 0; if (sv.ist < 0 || sv.ist > 2) sv.ist = 0; if (sv.nev < 0 || sv.nev > 16) sv.nev = 0;
   lv_obj_set_style_bg_color(lv_scr_act(), BG, 0); hal_set_brightness(sv.bri); lastchg = hal_charging(); sv.bt_addr[17] = 0; sv.bt_name[31] = 0; if (sv.ble && sv.bt_addr[0]) hal_ble_link(sv.bt_addr);

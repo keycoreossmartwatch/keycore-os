@@ -90,7 +90,7 @@ There are no prebuilt binaries yet; build from source.
 - The ES3C28P battery level is not measured (shows "USB"). Other boards use the
   profile's own battery source.
 - No NTP and no time over BLE: Android does not send it, and iOS time sync is only logged.
-- Game records are kept in RAM and are lost on reboot.
+- The prebuilt image in `docs/firmware/` is older: it does not save Eco, Ricochet, Tremor or Quad records. Build from source to get this.
 - Power off uses deep sleep; the BOOT button wakes it, touch wake is not guaranteed.
 
 ## Reporting problems
