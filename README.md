@@ -118,3 +118,6 @@ LVGL is not stored in this repository. Clone version 8.3.11 next to the sources,
     idf.py -p /dev/ttyACM0 flash monitor
 
 The pins in `esp32s3/boards/es3c28p.h` are for the ES3C28P. For another board, edit them first and read COMPATIBILITY.md.
+
+## More from Keycore AMK
+- [Keycore Proof](https://github.com/keycoreossmartwatch/keycore-proof): keeps evidence of firmware tests. Early version.
