@@ -1,3 +1,5 @@
+<p align="center"><img src="docs/img/logo.png" width="140" alt="Keycore OS logo"></p>
+
 # Keycore OS
 
 [![build](https://github.com/keycoreossmartwatch/keycore-os/actions/workflows/build.yml/badge.svg)](https://github.com/keycoreossmartwatch/keycore-os/actions) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
