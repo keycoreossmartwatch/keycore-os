@@ -102,3 +102,17 @@ welcome: it makes the port better.
 MIT, see `LICENSE`. Third-party components: `THIRD_PARTY_LICENSES.md`. Contributing: `CONTRIBUTING.md`. Contributing: `CONTRIBUTING.md`. Contributing: `CONTRIBUTING.md`.
 LilyGo, T-Watch, PineTime and Pine64 are trademarks of their owners; this project
 is not affiliated with them.
+
+## Build from source (ESP32-S3)
+
+LVGL is not stored in this repository. Clone version 8.3.11 next to the sources, then build with ESP-IDF v5.1.2:
+
+    git clone https://github.com/keycoreossmartwatch/keycore-os
+    cd keycore-os
+    git clone --depth 1 --branch v8.3.11 https://github.com/lvgl/lvgl.git lvgl
+    cd esp32s3
+    idf.py set-target esp32s3
+    idf.py build
+    idf.py -p /dev/ttyACM0 flash monitor
+
+The pins in `esp32s3/boards/es3c28p.h` are for the ES3C28P. For another board, edit them first and read COMPATIBILITY.md.
