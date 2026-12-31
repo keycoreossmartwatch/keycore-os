@@ -1,5 +1,5 @@
 .RECIPEPREFIX = >
-LVMEM ?= 36
+LVMEM ?= 39
 CFLAGS = -O1 -g -DLV_CONF_INCLUDE_SIMPLE -I. -Ilvgl $(shell sdl2-config --cflags)
 LVSRC = $(shell find lvgl/src -name '*.c')
 SRC = $(LVSRC) $(filter-out src/main_pinetime.c,$(wildcard src/*.c))

@@ -178,7 +178,7 @@ static uint32_t memtest(void) {
   for (unsigned i = 0; i < sizeof L / sizeof *L; i++) { L[i].f(); uint32_t tr = lvused();
     for (int k = 0; k < 40; k++) { lv_tick_inc(20); lv_timer_handler(); } uint32_t st = lvused();
     printf("%-12s %8u B %8u B\n", L[i].n, (unsigned)tr, (unsigned)st); if (tr > worst) { worst = tr; wn = L[i].n; } }
-  printf("PEOR CASO: %u B (%s). Pool del reloj: 45056 B -> %s\n", (unsigned)worst, wn, worst <= 45056 ? "ALCANZA" : "NO ALCANZA"); fflush(stdout); return worst; }
+  printf("PEOR CASO: %u B (%s). Pool del reloj: 39936 B -> %s\n", (unsigned)worst, wn, worst <= 39936 ? "ALCANZA" : "NO ALCANZA"); fflush(stdout); return worst; }
 int main(void) {
   signal(SIGPIPE, SIG_IGN); setvbuf(stdout, NULL, _IONBF, 0); nobt = getenv("KOS_NOBT") != NULL;
   SDL_Init(SDL_INIT_VIDEO);
@@ -189,7 +189,7 @@ int main(void) {
   static lv_disp_drv_t dd; lv_disp_drv_init(&dd); dd.draw_buf = &db; dd.flush_cb = flush; dd.hor_res = W; dd.ver_res = W; lv_disp_drv_register(&dd);
   static lv_indev_drv_t id; lv_indev_drv_init(&id); id.type = LV_INDEV_TYPE_POINTER; id.read_cb = rd_cb; lv_indev_drv_register(&id);
   ui_init(); printf("KOS: ui_init listo\n");
-  if (getenv("KOS_SELFTEST")) { uint32_t w = memtest(); printf("SELFTEST %s (peor caso %u B de 45056)\n", w <= 45056 ? "OK" : "FALLO", (unsigned)w); return w <= 45056 ? 0 : 1; }
+  if (getenv("KOS_SELFTEST")) { uint32_t w = memtest(); printf("SELFTEST %s (peor caso %u B de 39936)\n", w <= 39936 ? "OK" : "FALLO", (unsigned)w); return w <= 39936 ? 0 : 1; }
   uint32_t last = SDL_GetTicks();
   for (;;) {
     SDL_Event e;
