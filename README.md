@@ -6,16 +6,6 @@
 
 <p align="center"><a href="docs/PHOTOS.md"><img src="https://img.shields.io/badge/Photos-View_gallery-00bcd4?style=for-the-badge" alt="Photos"></a></p>
 
-<p align="center"><img src="docs/photos/gallery/keycore5.jpg" width="300" alt="Keycore OS on the ES3C28P"></p>
-
-<p align="center"><a href="docs/PHOTOS.md"><img src="https://img.shields.io/badge/Photos-View_gallery-00bcd4?style=for-the-badge" alt="Photos"></a></p>
-
-<p align="center"><img src="docs/photos/gallery/keycore5.jpg" width="300" alt="Keycore OS on the ES3C28P"></p>
-
-<p align="center"><a href="docs/PHOTOS.md"><img src="https://img.shields.io/badge/Photos-View_gallery-00bcd4?style=for-the-badge" alt="Photos"></a></p>
-
-
-
 [![build](https://github.com/keycoreossmartwatch/keycore-os/actions/workflows/build.yml/badge.svg)](https://github.com/keycoreossmartwatch/keycore-os/actions) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 **Website and browser installer: https://keycoreossmartwatch.github.io/keycore-os/**
@@ -28,7 +18,6 @@ A small, fast, private smartwatch OS written in C on LVGL 8.3. MIT licensed.
 **No WiFi. No network code. No telemetry. No accounts.** You can verify it:
 `./check.sh` greps the sources for network and telemetry code.
 
-
 ### Hardware Status
 
 | Target / Board | Architecture | Status | Details |
@@ -37,7 +26,6 @@ A small, fast, private smartwatch OS written in C on LVGL 8.3. MIT licensed.
 | **LilyGo T-Watch S3** (ESP32-S3) | Xtensa LX7 | **Port in progress** | Same SoC as the tested board. `t_watch_s3.h` is a skeleton (name, size, backlight pin). Display, touch and AXP2101 power code are not written. Untested. Contributors and testers welcome. |
 | **Generic ESP32-S3** (2.8" SPI + FT6336) | Xtensa LX7 | **Build from source, untested** | Edit the pins in `esp32s3/boards/es3c28p.h` and rebuild. Hardware feedback welcome. |
 | **PineTime** (nRF52832) | ARM Cortex-M4F | **In development** | Compiles for Cortex-M4F (351 KB flash, 59 KB static RAM, LVGL pool 39 KB) and runs on the SDL simulator. Hardware drivers (display, touch, BLE) are still needed; PRs welcome. `src/main_pinetime.c` is an old unused stub excluded from the build. |
-
 
 > **Feedback & Bug Reports:** This is an active solo/indie project. If you test KeyCore OS on any of these boards and hit a bug, pin mismatch, or glitch, please open a GitHub Issue with your board details and logs so I can fix it!
 
