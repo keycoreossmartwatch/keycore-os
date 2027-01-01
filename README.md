@@ -2,14 +2,19 @@
 
 # Keycore OS
 
-<img src="docs/photos/keycore1.jpg" width="220" alt="Keycore OS on the ES3C28P, photo 1">
-<img src="docs/photos/keycore2.jpg" width="220" alt="Keycore OS on the ES3C28P, photo 2">
-<img src="docs/photos/keycore3.jpg" width="220" alt="Keycore OS on the ES3C28P, photo 3">
-<img src="docs/photos/keycore4.jpg" width="220" alt="Keycore OS on the ES3C28P, photo 4">
-<img src="docs/photos/keycore5.jpg" width="220" alt="Keycore OS on the ES3C28P, photo 5">
-<img src="docs/photos/keycore6.jpg" width="220" alt="Keycore OS on the ES3C28P, photo 6">
+<p align="center"><img src="docs/photos/gallery/keycore5.jpg" width="300" alt="Keycore OS on the ES3C28P"></p>
 
-*Photos of Keycore OS running on the ES3C28P.*
+<p align="center"><a href="docs/PHOTOS.md"><img src="https://img.shields.io/badge/Photos-View_gallery-00bcd4?style=for-the-badge" alt="Photos"></a></p>
+
+<p align="center"><img src="docs/photos/gallery/keycore5.jpg" width="300" alt="Keycore OS on the ES3C28P"></p>
+
+<p align="center"><a href="docs/PHOTOS.md"><img src="https://img.shields.io/badge/Photos-View_gallery-00bcd4?style=for-the-badge" alt="Photos"></a></p>
+
+<p align="center"><img src="docs/photos/gallery/keycore5.jpg" width="300" alt="Keycore OS on the ES3C28P"></p>
+
+<p align="center"><a href="docs/PHOTOS.md"><img src="https://img.shields.io/badge/Photos-View_gallery-00bcd4?style=for-the-badge" alt="Photos"></a></p>
+
+
 
 [![build](https://github.com/keycoreossmartwatch/keycore-os/actions/workflows/build.yml/badge.svg)](https://github.com/keycoreossmartwatch/keycore-os/actions) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
