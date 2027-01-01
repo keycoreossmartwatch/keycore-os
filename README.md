@@ -2,6 +2,15 @@
 
 # Keycore OS
 
+<img src="docs/photos/keycore1.jpg" width="220" alt="Keycore OS on the ES3C28P, photo 1">
+<img src="docs/photos/keycore2.jpg" width="220" alt="Keycore OS on the ES3C28P, photo 2">
+<img src="docs/photos/keycore3.jpg" width="220" alt="Keycore OS on the ES3C28P, photo 3">
+<img src="docs/photos/keycore4.jpg" width="220" alt="Keycore OS on the ES3C28P, photo 4">
+<img src="docs/photos/keycore5.jpg" width="220" alt="Keycore OS on the ES3C28P, photo 5">
+<img src="docs/photos/keycore6.jpg" width="220" alt="Keycore OS on the ES3C28P, photo 6">
+
+*Photos of Keycore OS running on the ES3C28P.*
+
 [![build](https://github.com/keycoreossmartwatch/keycore-os/actions/workflows/build.yml/badge.svg)](https://github.com/keycoreossmartwatch/keycore-os/actions) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 **Website and browser installer: https://keycoreossmartwatch.github.io/keycore-os/**
