@@ -130,3 +130,7 @@ The pins in `esp32s3/boards/es3c28p.h` are for the ES3C28P. For another board, e
 
 ## More from Keycore AMK
 - [Keycore Proof](https://github.com/keycoreossmartwatch/keycore-proof): keeps evidence of firmware tests. Early version.
+
+## Contact
+
+keycoreossinfo@gmail.com
